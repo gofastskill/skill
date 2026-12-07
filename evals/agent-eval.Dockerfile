@@ -13,7 +13,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # FastSkill CLI (installs to /usr/local/bin)
-RUN curl -fsSL https://raw.githubusercontent.com/gofastskill/fastskill/main/scripts/install.sh | bash \
+RUN curl -fsSL https://get.gofastskill.com/latest/install.sh | FASTSKILL_INSTALL_ALLOW_SUDO=1 FASTSKILL_UNMANAGED=1 FASTSKILL_INSTALL_DIR=/usr/local/bin sh \
     && fastskill --version
 
 # Agent CLIs (codex needs OPENAI_API_KEY, claude needs ANTHROPIC_API_KEY at runtime)

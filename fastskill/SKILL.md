@@ -1,6 +1,6 @@
 ---
 name: fastskill
-version: 2.1.0
+version: 2.1.1
 description: Package manager and operational toolkit for Claude Code-compatible skills. Use this skill when installing, managing, discovering, bundling, or analyzing skills; configuring repositories; authoring, repairing, or running skill evaluation suites; using the optimization loop; serving skills over HTTP/MCP; or building marketplace catalogs.
 license: Apache-2.0
 ---
@@ -17,7 +17,7 @@ FastSkill follows Anthropic's standardized `SKILL.md` skill layout and adds a ma
 
 ```bash
 # Quick install (recommended)
-curl -fsSL https://raw.githubusercontent.com/gofastskill/fastskill/main/scripts/install.sh | bash
+curl -fsSL https://get.gofastskill.com/latest/install.sh | sh
 
 # Or via Homebrew (macOS & Linux)
 brew install gofastskill/cli/fastskill
@@ -25,9 +25,6 @@ brew install gofastskill/cli/fastskill
 # Or via Scoop (Windows)
 scoop bucket add gofastskill https://github.com/gofastskill/scoop-bucket
 scoop install fastskill
-
-# Or via Cargo
-cargo install fastskill
 ```
 
 Verify:
@@ -545,7 +542,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install FastSkill
-        run: curl -fsSL https://raw.githubusercontent.com/gofastskill/fastskill/main/scripts/install.sh | bash
+        run: |
+          curl -fsSL https://get.gofastskill.com/latest/install.sh | FASTSKILL_UNMANAGED=1 sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Reproducible install
         run: fastskill project install --lock

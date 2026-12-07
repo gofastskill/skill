@@ -69,18 +69,6 @@ jobs:
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
 
-      - name: Delete old releases
-        if: steps.detect.outputs.changed == 'true'
-        run: |
-          for tag in $(gh release list --json tagName --jq '.[].tagName'); do
-            if [ "$tag" = "v" ] || [ "$tag" != "v${{ steps.version.outputs.version }}" ]; then
-              echo "Deleting release $tag"
-              gh release delete "$tag" --yes --cleanup-tag || true
-            fi
-          done
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-
       - name: Create GitHub Release
         if: steps.detect.outputs.changed == 'true'
         uses: softprops/action-gh-release@v1
@@ -108,6 +96,7 @@ jobs:
             - SKILL.md: Comprehensive skill documentation
             - skill-project.toml: Skill configuration and metadata
             - references/: Reference guides (eval.md)
+          overwrite_files: false
           files: ./artifacts/*
           fail_on_unmatched_files: true
           draft: false
